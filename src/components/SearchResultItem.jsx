@@ -21,7 +21,7 @@ const SearchResultItem = ({ pokemon, onAdd }) => {
           {pokemon.name}
         </h3>
         <button
-          onClick={() => onAdd(movie)}
+          onClick={() => onAdd(pokemon)}
           style={{
             width: "100%",
             padding: "0.6rem",

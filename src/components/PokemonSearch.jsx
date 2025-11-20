@@ -15,16 +15,21 @@ const PokemonSearch = ({ onSearch }) => {
     return () => clearTimeout(timer);
   }, [query]);
 
-  const performSearch = async (searchQuery) => {
+  const performSearch = async (e) => {
     setLoading(true);
     setError("");
+    onSearch([]);
     try {
-      const response = await axios.get(`https://pokeapi.co/api/v2/pokemon`, {
-        params: {
-          query: searchQuery,
-        },
-      });
-      onSearch(response.data.results.slice(0, 12));
+      const response = await axios.get(
+        `https://pokeapi.co/api/v2/pokemon/${query}`
+      );
+      console.log(response);
+      const pokemon = {
+        name: response.data.name,
+        id: response.data.id,
+        url: response.data.species.url,
+      };
+      onSearch([pokemon]);
     } catch (err) {
       setError("Search failed. Check your internet or API key.");
       onSearch([]);

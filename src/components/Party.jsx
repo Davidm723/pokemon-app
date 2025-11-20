@@ -26,7 +26,7 @@ const Party = ({ party, onRemove }) => {
         padding: "1rem",
       }}
     >
-      {movies.map((pokemon, index) => (
+      {party.map((pokemon, index) => (
         <PokemonCard
           key={`${pokemon.name}-${index}`}
           name={pokemon.name}
